@@ -15,7 +15,7 @@ export default function Header({ onMenuClick }) {
       
       {/* Title */}
       <h1 className="text-xl font-bold text-gray-800 ml-2 md:ml-0">
-        Employee Dashboard
+        Dashboard
       </h1>
       
       {/* Empty div to push title to the left. You can add user icons here. */}

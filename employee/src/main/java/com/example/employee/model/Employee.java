@@ -11,6 +11,7 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @Entity
 @Table(name = "employees")
@@ -75,7 +76,7 @@ public class Employee {
         this.salary = salary;
         this.hireDate = hireDate;
         this.phone = phone;
-        this.isActive = isActive;
+        this.isActive = true;
     }
 
     // --- GETTERS AND SETTERS ---
@@ -151,6 +152,8 @@ public class Employee {
     public void setPhone(String phone) {
         this.phone = phone;
     }
+    @JsonProperty("isActive") 
+    
     public boolean isActive() {
         return isActive;
     }

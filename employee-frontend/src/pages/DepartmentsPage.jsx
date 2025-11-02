@@ -1,11 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { fetchUniqueDepartments } from '../services/employeeService';
 import DepartmentCard from '../components/DepartmentCard';
+import DepartmentModal from '../components/DepartmentModal'; // <-- Import the new modal
 
 export default function DepartmentsPage() {
   const [departments, setDepartments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  // --- NEW ---
+  // State to manage which department modal is open
+  const [selectedDepartment, setSelectedDepartment] = useState(null);
 
   useEffect(() => {
     const loadDepartments = async () => {
@@ -21,7 +26,7 @@ export default function DepartmentsPage() {
       }
     };
     loadDepartments();
-  }, []); // Runs once on component mount
+  }, []); 
 
   if (loading) return <div className="p-8">Loading departments...</div>;
   if (error) return <div className="p-8 text-red-500">{error}</div>;
@@ -32,12 +37,26 @@ export default function DepartmentsPage() {
         Departments
       </h1>
       
-      {/* This is where the card component is used */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {departments.map((deptName) => (
-          <DepartmentCard key={deptName} departmentName={deptName} />
+          <DepartmentCard 
+            key={deptName} 
+            departmentName={deptName} 
+            // --- NEW ---
+            // Pass a function to open the modal
+            onClick={() => setSelectedDepartment(deptName)}
+          />
         ))}
       </div>
+
+      {/* --- NEW --- */}
+      {/* This renders the modal ONLY when a department is selected */}
+      {selectedDepartment && (
+        <DepartmentModal
+          departmentName={selectedDepartment}
+          onClose={() => setSelectedDepartment(null)}
+        />
+      )}
     </div>
   );
 }
