@@ -44,8 +44,8 @@ export default function Sidebar({ isOpen, setIsOpen }) {
                     md:translate-x-0 flex flex-col`}
       >
         {/* Logo/Title and Close button for mobile */}
-        <div className="flex items-center justify-between p-4 border-b">
-          <h2 className="text-2xl font-bold text-gray-800">EMS</h2>
+        <div className="flex items-center justify-between p-4 shadow-md h-16 flex-shrink-0">
+          <h2 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-teal-500">EMS</h2>
           <button
             onClick={() => setIsOpen(false)}
             className="text-gray-600 md:hidden"

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { X, Loader2, Briefcase } from 'lucide-react';
+// import { X, Loader2, Briefcase } from 'lucide-react'; // X removed
+import { Loader2, Briefcase } from 'lucide-react';
 import { fetchEmployeesByDepartment } from '../services/employeeService';
 
 export default function DepartmentModal({ departmentName, onClose }) {
@@ -28,7 +29,7 @@ export default function DepartmentModal({ departmentName, onClose }) {
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
       <div className="bg-white rounded-lg p-4 sm:p-6 w-full max-w-md max-h-[90vh] flex flex-col">
-        {/* Modal Header */}
+        {/* --- UPDATED HEADER --- */}
         <div className="flex justify-between items-center mb-4">
           <div className="flex items-center gap-3">
             <div className="p-2 bg-gradient-to-r from-pink-100 to-teal-100 rounded-full">
@@ -38,9 +39,7 @@ export default function DepartmentModal({ departmentName, onClose }) {
               {departmentName}
             </h2>
           </div>
-          <button onClick={onClose} className="text-gray-500 hover:text-gray-700">
-            <X size={24} />
-          </button>
+          {/* The 'X' button was here and has been removed */}
         </div>
 
         {/* Modal Body: Employee List */}

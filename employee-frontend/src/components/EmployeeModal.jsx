@@ -1,5 +1,5 @@
 import React from 'react';
-import { X } from 'lucide-react';
+// import { X } from 'lucide-react'; // No longer needed
 
 export default function EmployeeModal({ editingEmployee, formData, setFormData, onSubmit, onClose }) {
   const handleFormSubmit = (e) => {
@@ -10,13 +10,12 @@ export default function EmployeeModal({ editingEmployee, formData, setFormData, 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
       <div className="bg-white rounded-lg p-4 sm:p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+        {/* --- UPDATED HEADER --- */}
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-xl sm:text-2xl font-bold">
             {editingEmployee ? 'Edit Employee' : 'Add New Employee'}
           </h2>
-          <button onClick={onClose} className="text-gray-500 hover:text-gray-700">
-            <X size={24} />
-          </button>
+          {/* The 'X' button was here and has been removed */}
         </div>
 
         {/* The form handles the submit event */}
@@ -112,8 +111,7 @@ export default function EmployeeModal({ editingEmployee, formData, setFormData, 
                 />
               </div>
 
-              {/* --- THIS IS THE NEW FIELD --- */}
-              {/* It only appears when 'editingEmployee' is true */}
+              {/* Status Field */}
               {editingEmployee && (
                 <div className="sm:col-span-2">
                   <label className="block text-sm font-medium mb-1">Status</label>
@@ -127,8 +125,6 @@ export default function EmployeeModal({ editingEmployee, formData, setFormData, 
                   </select>
                 </div>
               )}
-              {/* --- END OF NEW FIELD --- */}
-
             </div>
 
             {/* Action Buttons */}
